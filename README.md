@@ -9,15 +9,15 @@ English/Arabic language toggle. Live news comes from the free
 
 | Home | Search | Categories |
 | --- | --- | --- |
-| ![Home](screenshots/home.png) | ![Search](screenshots/search.png) | ![Categories](screenshots/categories.png) |
+| ![Home](Screenshots/home.jpg) | ![Search](Screenshots/search.jpg) | ![Categories](Screenshots/categories.jpg) |
 
 | Category feed | Article | Saved |
 | --- | --- | --- |
-| ![Category](screenshots/category.png) | ![Article](screenshots/article.png) | ![Saved](screenshots/saved.png) |
+| ![Category](Screenshots/category.jpg) | ![Article](Screenshots/article.jpg) | ![Saved](Screenshots/saved.jpg) |
 
 | Home (Arabic) | Home (dark) | Article (dark) |
 | --- | --- | --- |
-| ![Home AR](screenshots/home_ar.png) | ![Home dark](screenshots/dark_home.png) | ![Article dark](screenshots/dark_article.png) |
+| ![Home AR](Screenshots/home_ar.jpg) | ![Home dark](Screenshots/dark_home.jpg) | ![Article dark](Screenshots/dark_article.jpg) |
 
 ## Setup
 

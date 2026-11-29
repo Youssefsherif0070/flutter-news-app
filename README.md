@@ -1,89 +1,74 @@
-# Flutter_news
-- This project is my first step into learning and developing apps with Flutter.
+# Flutter News
 
-## Getting Started
+A clean, editorial news reader for Android, iOS and web. Top headlines,
+ten topics, full-text search, saved articles, dark mode and an
+English/Arabic language toggle. Live news comes from the free
+[GNews](https://gnews.io) API (100 requests/day, no card required).
 
-Flutter News App
-📰 Key Features:
-- Live News: The app allows you to follow the latest news from trusted sources in various fields such as politics, sports, entertainment, technology, and more.
+## Screenshots
 
-- Clean and User-Friendly Interface: The user interface is designed to be simple and clear with attractive colors, creating an enjoyable experience.
+| Home | Search | Categories |
+| --- | --- | --- |
+| ![Home](screenshots/home.png) | ![Search](screenshots/search.png) | ![Categories](screenshots/categories.png) |
 
-- Dynamic Animation: A distinctive animation for circles on the splash screen adds a lively visual touch during data loading.
+| Category feed | Article | Saved |
+| --- | --- | --- |
+| ![Category](screenshots/category.png) | ![Article](screenshots/article.png) | ![Saved](screenshots/saved.png) |
 
-- Real-Time News Updates: The app lets you browse news directly with live updates using an API.
+| Home (Arabic) | Home (dark) | Article (dark) |
+| --- | --- | --- |
+| ![Home AR](screenshots/home_ar.png) | ![Home dark](screenshots/dark_home.png) | ![Article dark](screenshots/dark_article.png) |
 
+## Setup
 
-Category Support: You can navigate through news by categories such as:
+1. Get a free GNews key: sign up at https://gnews.io/register (email or
+   Google, no card), confirm the email code if asked, then copy your API
+   key from the dashboard.
+2. Create your `.env` in the project root (copy `.env.example`):
 
-- Top Headlines
+   ```
+   GNEWS_API_KEY=paste_your_key_here
+   ```
 
-- Politics
+3. Run it:
 
-- Technology
+   ```
+   flutter pub get
+   flutter run
+   ```
 
-- Sports
+No key yet? The app still runs in **demo mode** on bundled sample
+articles, so you can try every screen first. A "Demo data" badge shows
+when live news is off.
 
-- Entertainment
+`.env` is git-ignored. Never commit your key or paste it into code.
 
-- Health
+## Features
 
-- And more.
+- Top headlines and ten topics, in English or Arabic (header toggle,
+  remembered between launches; full RTL layout in Arabic)
+- Full-text search
+- Article page that opens the original story
+- Saved articles (heart), kept on device
+- Light and dark themes
+- Graceful states: loading, offline, empty, daily-limit and bad-key
+  messages in plain language
 
-🚀 Technologies Used:
-- Flutter: The main framework for building the app.
+## Project structure
 
-- Dio: For making HTTP requests to the API and fetching news. https://pub.dev/packages/dio
+```
+lib/
+  l10n/app_strings.dart   EN/AR strings + locale toggle
+  models/                 ArticleModel (GNews JSON), CategoryModel
+  data/                   topics, bundled demo articles
+  services/news_service.dart  GNews client (demo fallback without a key)
+  screen/                 splash, home, categories, search, article, saved
+  widget/                 news cards, states, language toggle
+```
 
-- NewsAPI: The news provider used to pull real-time news. https://newsapi.org/
+## Notes on the GNews free plan
 
-- Animated Containers: For dynamically animating UI elements to catch the user's attention.
-
-🔧 App Steps:
-- Splash Screen: Displays news animation during app loading, then transitions to the main screen.
-
-- Main Screen: Displays news based on selected categories. Users can switch between categories smoothly.
-
-- API Fetching: The app fetches news from NewsAPI and displays it according to the category chosen by the user.
-
-- Automatic Data Loading: After 3 seconds on the splash screen, news is loaded automatically as the user transitions to the main screen.
-
-🧑‍💻 How to Use:
-1- Download the project to your machine.
-
-2- Install the dependencies using: flutter pub get
-
-3- Run the app on the emulator or a device: flutter run
-
-💡 Project Goals:
-- Learn how to use Flutter practically.
-
-- Improve my skills in working with APIs and handling live data.
-
-- Build an app with an attractive and user-friendly interface.
-
-- Showcase this project in my personal portfolio to highlight my app development skills.
-
----
-
-## 📸 Screenshots from the App:
-
-<p float="left">
-  <img src="Screenshots/1-splashScreen.png" width="40%" />
-  <img src="Screenshots/2-homescreen.png" width="40%" />
-  <img src="Screenshots/3-homescreen2.png" width="40%" />
-  <img src="Screenshots/4-categories.png" width="40%" />
-  <img src="Screenshots/5-categorynews.png" width="40%" />
-  <img src="Screenshots/6-likdescreenempty.png" width="40%"/>
-    <img src="Screenshots/7-likedscreen.png" width="40%"/>
-
-</p>
-
-
-
-
-
-
-
-
-
+100 requests/day, 1 request/second, up to 10 articles per request and
+headlines delayed ~12 hours. The app stays well inside this: one request
+per screen, ten articles each. If you hit the daily limit the app says so
+and recovers the next day.

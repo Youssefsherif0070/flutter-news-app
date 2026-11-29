@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tap_news/screen/categories_screen.dart';
 import 'package:tap_news/screen/home_content.dart';
 import 'package:tap_news/screen/liked_screen.dart';
+import 'package:tap_news/theme/app_theme.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -12,9 +13,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
-  
 
-  final List<Widget> screens = [
+  final List<Widget> screens = const [
     HomeContentScreen(),
     CategoriesScreen(),
     LikedScreen(),
@@ -22,6 +22,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return Scaffold(
       bottomNavigationBar: BottomNavigationBar(
         onTap: (index) {
@@ -29,12 +32,13 @@ class _HomeScreenState extends State<HomeScreen> {
             _currentIndex = index;
           });
         },
-        selectedItemColor: Colors.black,
-        unselectedItemColor: Colors.black,
-        iconSize: 25,
+        selectedItemColor: theme.colorScheme.primary,
+        unselectedItemColor:
+            isDark ? AppColors.darkTextMuted : AppColors.textMuted,
+        iconSize: 24,
         currentIndex: _currentIndex,
         type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
+        backgroundColor: theme.colorScheme.surface,
         showSelectedLabels: false,
         showUnselectedLabels: false,
         items: const [
@@ -46,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: IndexedStack(index: _currentIndex, children: screens),
+      body: SafeArea(child: IndexedStack(index: _currentIndex, children: screens)),
     );
   }
 }

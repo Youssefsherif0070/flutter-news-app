@@ -1,13 +1,8 @@
+/// A news topic tile. Names and descriptions are localized via
+/// AppStrings keys ('cat_${id}' / 'catdesc_${id}').
 class CategoryModel {
-  final String categoryName;
+  final String id;
   final String categoryImage;
-  final String headline;
-  final String description;
 
-  CategoryModel({
-    required this.headline,
-    required this.description,
-    required this.categoryName,
-    required this.categoryImage,
-  });
+  const CategoryModel({required this.id, required this.categoryImage});
 }

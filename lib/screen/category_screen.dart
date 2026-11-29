@@ -1,20 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:tap_news/models/articel_model.dart';
+import 'package:tap_news/l10n/app_strings.dart';
+import 'package:tap_news/models/article_model.dart';
 import 'package:tap_news/services/news_service.dart';
+import 'package:tap_news/theme/app_theme.dart';
 import 'package:tap_news/widget/news_card.dart';
+import 'package:tap_news/widget/states.dart';
 
 class CategoryScreen extends StatefulWidget {
-  const CategoryScreen({
-    super.key,
-    required this.categoryName,
-    required this.categoryHeadline,
-    required this.categoryDescription,
-  });
-  final String categoryName;
-  final String categoryHeadline;
+  const CategoryScreen({super.key, required this.categoryId});
 
-  final String categoryDescription;
+  /// Topic id from data.dart (business, crypto, ... see AppStrings keys).
+  final String categoryId;
 
   @override
   State<CategoryScreen> createState() => _CategoryScreenState();
@@ -22,132 +19,135 @@ class CategoryScreen extends StatefulWidget {
 
 class _CategoryScreenState extends State<CategoryScreen> {
   List<ArticleModel> articles = [];
+  bool _loading = true;
+  String? _error;
 
   @override
   void initState() {
     super.initState();
-    fetchNews();
+    _load();
+    AppStrings.locale.addListener(_onLanguageChanged);
   }
 
-  Future fetchNews() async {
-    Map<String, Future<dynamic>> categoryMap = {
-      "Business": NewsService().businessNews(),
-      "Crypto": NewsService().cryptoNews(),
-      "Entertainment": NewsService().entertainmentNews(),
-      "Gaming": NewsService().gamingNews(),
-      "Health": NewsService().healthNews(),
-      "Life-Style": NewsService().lifeStyleNews(),
-      "Politics": NewsService().politicsNews(),
-      "Science": NewsService().scienceNews(),
-      "Technology": NewsService().technologyNews(),
-      "Sports": NewsService().sportsNews(),
-    };
+  @override
+  void dispose() {
+    AppStrings.locale.removeListener(_onLanguageChanged);
+    super.dispose();
+  }
 
-    dynamic fetchedArticles;
+  void _onLanguageChanged() => _load();
 
-    if (categoryMap.containsKey(widget.categoryName)) {
-      fetchedArticles = await categoryMap[widget.categoryName];
-    } else {
-      fetchedArticles = await NewsService().topHeadlines();
-    }
-
+  Future<void> _load() async {
     setState(() {
-      articles = fetchedArticles;
+      _loading = true;
+      _error = null;
     });
+    try {
+      final fetchedArticles =
+          await NewsService().forCategory(widget.categoryId);
+      if (!mounted) return;
+      setState(() {
+        articles = fetchedArticles;
+        _loading = false;
+      });
+    } on NewsApiException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = e.message;
+        _loading = false;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          widget.categoryName,
-          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-        ),
-        centerTitle: true,
-        backgroundColor: Colors.white,
-        elevation: 0,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.only(top: 20, right: 18, left: 18),
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final name = AppStrings.t('cat_${widget.categoryId}');
 
-        child: CustomScrollView(
-          physics: BouncingScrollPhysics(),
-          slivers: [
-            SliverToBoxAdapter(
-              child: ShaderMask(
-                shaderCallback:
-                    (bounds) => const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Colors.red,
-                        Colors.pink,
-                        Colors.purple,
-                        Colors.deepPurple,
-                      ],
-                    ).createShader(bounds),
+    return Scaffold(
+      appBar: AppBar(title: Text(name)),
+      body: Padding(
+        padding: const EdgeInsets.only(top: 20, right: 20, left: 20),
+        child: RefreshIndicator(
+          color: theme.colorScheme.primary,
+          onRefresh: _load,
+          child: CustomScrollView(
+            physics: const BouncingScrollPhysics(
+              parent: AlwaysScrollableScrollPhysics(),
+            ),
+            slivers: [
+              SliverToBoxAdapter(
                 child: Text(
-                  widget.categoryHeadline,
-                  style: const TextStyle(
+                  name,
+                  style: TextStyle(
                     fontSize: 22,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
+                    color: theme.colorScheme.onSurface,
+                    height: 1.3,
                   ),
                 ),
               ),
-            ),
-            SliverToBoxAdapter(child: const SizedBox(height: 15)),
-            SliverToBoxAdapter(
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: Colors.grey[200],
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: Text(
-                    widget.categoryDescription,
-                    style: TextStyle(fontSize: 15),
+              const SliverToBoxAdapter(child: SizedBox(height: 16)),
+              SliverToBoxAdapter(
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: isDark ? AppColors.darkSurface : AppColors.surface,
+                    border: Border.all(
+                      color: theme.colorScheme.onSurface
+                          .withValues(alpha: 0.08),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      AppStrings.t('catdesc_${widget.categoryId}'),
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.5,
+                        color: isDark
+                            ? AppColors.darkTextSecondary
+                            : AppColors.textSecondary,
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-            SliverToBoxAdapter(child: const SizedBox(height: 20)),
-            SliverToBoxAdapter(
-              child:
-                  articles.isEmpty
-                      ? Shimmer.fromColors(
-                        baseColor: Colors.grey[300]!,
-                        highlightColor: Colors.grey[100]!,
+              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+              SliverToBoxAdapter(
+                child: _loading
+                    ? Shimmer.fromColors(
+                        baseColor:
+                            isDark ? AppColors.darkRaised : AppColors.raised,
+                        highlightColor: isDark
+                            ? AppColors.darkSurface
+                            : AppColors.surface,
                         child: Container(
-                          width: 160,
+                          width: double.infinity,
                           height: 140,
-                          color: Colors.white,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
                       )
-                      : const SizedBox(height: 15),
-            ),
-
-            SliverList.separated(
-              itemBuilder: (context, index) {
-                return NewsCard(
-                  article: articles[index],
-                  image: articles[index].urlToImage,
-                  title: articles[index].title,
-                  source: articles[index].name,
-                );
-              },
-              // seprator builder is a function that will be called for each item in the list
-              separatorBuilder:
-                  (context, index) => Divider(
-                    thickness: 0.6,
-                    height: 40,
-                    color: Colors.grey,
-                  ), // أو SizedBox(height: 10)
-              itemCount: articles.length,
-            ),
-          ],
+                    : _error != null
+                        ? NewsErrorState(message: _error!, onRetry: _load)
+                        : articles.isEmpty
+                            ? const NewsEmptyState()
+                            : const SizedBox.shrink(),
+              ),
+              if (!_loading && _error == null)
+                SliverList.separated(
+                  itemBuilder: (context, index) =>
+                      NewsCard(article: articles[index]),
+                  separatorBuilder: (context, index) =>
+                      const Divider(height: 32, thickness: 1),
+                  itemCount: articles.length,
+                ),
+            ],
+          ),
         ),
       ),
     );

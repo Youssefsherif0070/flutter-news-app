@@ -1,0 +1,338 @@
+[
+ {
+  "category": "top",
+  "source": {
+   "name": "The Morning Wire"
+  },
+  "author": "Sara Adel",
+  "title": "Global markets steady as central banks signal a slower path for rate cuts",
+  "description": "Investors welcomed coordinated comments from major central banks suggesting a cautious approach to easing next year.",
+  "content": "Investors welcomed coordinated comments from major central banks suggesting a cautious approach to easing next year. Analysts said the unified tone calmed a volatile month for equities and bonds alike.",
+  "url": "https://example.com/articles/markets-steady",
+  "urlToImage": "https://picsum.photos/seed/news-markets/800/450",
+  "publishedAt": "2026-11-29T08:15:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "top",
+  "source": {
+   "name": "Daily Tech"
+  },
+  "author": "Omar Khaled",
+  "title": "On-device AI models now run full photo editing without the cloud",
+  "description": "A new generation of compact models handles complex edits locally, cutting latency and keeping photos private.",
+  "content": "A new generation of compact models handles complex edits locally, cutting latency and keeping photos private. Early benchmarks show flagship phones completing edits in under a second.",
+  "url": "https://example.com/articles/on-device-ai",
+  "urlToImage": "https://picsum.photos/seed/news-ai/800/450",
+  "publishedAt": "2026-11-29T06:40:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "top",
+  "source": {
+   "name": "Cairo Post"
+  },
+  "author": "Mona Samy",
+  "title": "Egypt launches new solar parks as renewable capacity crosses 8 GW",
+  "description": "The energy ministry says the new sites will power hundreds of thousands of homes and cut fuel imports.",
+  "content": "The energy ministry says the new sites will power hundreds of thousands of homes and cut fuel imports. Two of the parks come online before summer peak demand.",
+  "url": "https://example.com/articles/egypt-solar",
+  "urlToImage": "https://picsum.photos/seed/news-solar/800/450",
+  "publishedAt": "2026-11-28T17:05:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "top",
+  "source": {
+   "name": "Health Journal"
+  },
+  "author": "Lina Fouad",
+  "title": "Large study links consistent sleep schedules to better heart health",
+  "description": "Researchers tracking 40,000 adults found regular bedtimes mattered as much as total hours slept.",
+  "content": "Researchers tracking 40,000 adults found regular bedtimes mattered as much as total hours slept. The effect held across age groups after adjusting for lifestyle factors.",
+  "url": "https://example.com/articles/sleep-heart",
+  "urlToImage": "https://picsum.photos/seed/news-sleep/800/450",
+  "publishedAt": "2026-11-28T12:30:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "business",
+  "source": {
+   "name": "Market Ledger"
+  },
+  "author": "Karim Nader",
+  "title": "Startups in MENA raised record seed rounds this quarter",
+  "description": "Fintech and logistics led the region's biggest seed funding quarter on record, with Cairo among the top three hubs.",
+  "content": "Fintech and logistics led the region's biggest seed funding quarter on record, with Cairo among the top three hubs. Investors cite a maturing founder pipeline and cheaper cloud costs.",
+  "url": "https://example.com/articles/mena-startups",
+  "urlToImage": "https://picsum.photos/seed/news-startup/800/450",
+  "publishedAt": "2026-11-28T09:20:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "technology",
+  "source": {
+   "name": "Daily Tech"
+  },
+  "author": "Habiba Samir",
+  "title": "Flutter 3.50 ships with faster rendering on low-end Android phones",
+  "description": "The latest stable release cuts jank on budget devices and shrinks release APK sizes by up to 12 percent.",
+  "content": "The latest stable release cuts jank on budget devices and shrinks release APK sizes by up to 12 percent. The update also graduates impeller improvements to stable on more devices.",
+  "url": "https://example.com/articles/flutter-release",
+  "urlToImage": "https://picsum.photos/seed/news-flutter/800/450",
+  "publishedAt": "2026-11-27T15:45:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "sports",
+  "source": {
+   "name": "Stadium Report"
+  },
+  "author": "Yassin Ali",
+  "title": "Al Ahly reach the continental final after a dramatic stoppage-time winner",
+  "description": "A 94th-minute header sealed a 2-1 comeback and sent the Cairo club to its fifth final in seven years.",
+  "content": "A 94th-minute header sealed a 2-1 comeback and sent the Cairo club to its fifth final in seven years. The coach praised the squad's depth after two injured starters were replaced.",
+  "url": "https://example.com/articles/ahly-final",
+  "urlToImage": "https://picsum.photos/seed/news-football/800/450",
+  "publishedAt": "2026-11-27T22:10:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "science",
+  "source": {
+   "name": "Science Desk"
+  },
+  "author": "Nour Hany",
+  "title": "Astronomers capture the clearest image yet of a planet being born",
+  "description": "The observation shows a young gas giant carving a gap in its star's dust disk 450 light-years away.",
+  "content": "The observation shows a young gas giant carving a gap in its star's dust disk 450 light-years away. The team says the image will sharpen models of how solar systems form.",
+  "url": "https://example.com/articles/planet-born",
+  "urlToImage": "https://picsum.photos/seed/news-space/800/450",
+  "publishedAt": "2026-11-27T11:00:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "health",
+  "source": {
+   "name": "Health Journal"
+  },
+  "author": "Dina Medhat",
+  "title": "WHO approves a low-cost malaria vaccine for wider rollout",
+  "description": "The decision clears the way for bulk purchases by health ministries across Africa and Southeast Asia.",
+  "content": "The decision clears the way for bulk purchases by health ministries across Africa and Southeast Asia. Trials showed a strong reduction in severe cases among children under five.",
+  "url": "https://example.com/articles/malaria-vaccine",
+  "urlToImage": "https://picsum.photos/seed/news-vaccine/800/450",
+  "publishedAt": "2026-11-26T14:25:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "entertainment",
+  "source": {
+   "name": "Screen Time"
+  },
+  "author": "Farida Essam",
+  "title": "Egyptian drama series tops regional streaming charts for a third week",
+  "description": "The show's finale drew the platform's biggest single-day audience in the Middle East this year.",
+  "content": "The show's finale drew the platform's biggest single-day audience in the Middle East this year. A second season was confirmed minutes after the credits rolled.",
+  "url": "https://example.com/articles/series-charts",
+  "urlToImage": "https://picsum.photos/seed/news-cinema/800/450",
+  "publishedAt": "2026-11-26T19:35:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "general",
+  "source": {
+   "name": "City Life"
+  },
+  "author": "Salma Reda",
+  "title": "Weekend city guide: five new museums and walking routes to try",
+  "description": "From a restored textile museum to a riverfront sculpture walk, here is what opened this month.",
+  "content": "From a restored textile museum to a riverfront sculpture walk, here is what opened this month. All five stops sit within a short ride of the city center.",
+  "url": "https://example.com/articles/city-guide",
+  "urlToImage": "https://picsum.photos/seed/news-city/800/450",
+  "publishedAt": "2026-11-26T08:50:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "politics",
+  "source": {
+   "name": "The Morning Wire"
+  },
+  "author": "Tarek Fathy",
+  "title": "Parliament passes the new digital services bill after months of debate",
+  "description": "The law sets clearer rules for online platforms and creates a fund for local tech training programs.",
+  "content": "The law sets clearer rules for online platforms and creates a fund for local tech training programs. Opposition members secured amendments on transparency reporting.",
+  "url": "https://example.com/articles/digital-bill",
+  "urlToImage": "https://picsum.photos/seed/news-parliament/800/450",
+  "publishedAt": "2026-11-25T16:15:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "gaming",
+  "source": {
+   "name": "Pixel Arena"
+  },
+  "author": "Adham Lotfy",
+  "title": "This year's biggest esports final drew 6 million concurrent viewers",
+  "description": "The championship broke streaming records and featured the largest prize pool in the game's history.",
+  "content": "The championship broke streaming records and featured the largest prize pool in the game's history. Organizers confirmed next year's final will move to a bigger venue.",
+  "url": "https://example.com/articles/esports-final",
+  "urlToImage": "https://picsum.photos/seed/news-esports/800/450",
+  "publishedAt": "2026-11-25T21:40:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "crypto",
+  "source": {
+   "name": "Market Ledger"
+  },
+  "author": "Karim Nader",
+  "title": "Bitcoin steadies after a volatile week as ETF inflows resume",
+  "description": "Analysts say institutional buying returned after two weeks of outflows, calming the market.",
+  "content": "Analysts say institutional buying returned after two weeks of outflows, calming the market. Ethereum followed with modest gains as trading volumes normalized.",
+  "url": "https://example.com/articles/bitcoin-steadies",
+  "urlToImage": "https://picsum.photos/seed/news-bitcoin/800/450",
+  "publishedAt": "2026-11-25T10:05:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "top",
+  "source": {
+   "name": "Daily Tech"
+  },
+  "author": "Omar Khaled",
+  "title": "Battery breakthrough doubles EV range in early road tests",
+  "description": "A new solid-state cell completed 1,000 fast-charge cycles while keeping 90 percent of its capacity.",
+  "content": "A new solid-state cell completed 1,000 fast-charge cycles while keeping 90 percent of its capacity. Mass production is targeted for late next year.",
+  "url": "https://example.com/articles/battery-breakthrough",
+  "urlToImage": "https://picsum.photos/seed/news-battery/800/450",
+  "publishedAt": "2026-11-28T20:00:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "top",
+  "source": {
+   "name": "Stadium Report"
+  },
+  "author": "Yassin Ali",
+  "title": "National team announces squad for next month's continental qualifiers",
+  "description": "The coach called up three uncapped players after strong league performances this season.",
+  "content": "The coach called up three uncapped players after strong league performances this season. The qualifiers decide seeding for the 2027 tournament.",
+  "url": "https://example.com/articles/squad-announcement",
+  "urlToImage": "https://picsum.photos/seed/news-squad/800/450",
+  "publishedAt": "2026-11-27T18:20:00Z",
+  "lang": "en"
+ },
+ {
+  "category": "top",
+  "lang": "ar",
+  "source": {
+   "name": "الصباح نيوز"
+  },
+  "author": "سارة عادل",
+  "title": "البنوك المركزية الكبرى تشير إلى مسار أبطأ لخفض الفائدة والأسواق تستقر",
+  "description": "رحّب المستثمرون بتصريحات منسقة من كبرى البنوك المركزية حول نهج حذر تجاه التيسير النقدي العام المقبل.",
+  "content": "رحّب المستثمرون بتصريحات منسقة من كبرى البنوك المركزية حول نهج حذر تجاه التيسير النقدي العام المقبل. وقال محللون إن الخطاب الموحد هدّأ شهرًا متقلبًا للأسهم والسندات.",
+  "url": "https://example.com/ar/articles/markets",
+  "urlToImage": "https://picsum.photos/seed/arnews-markets/800/450",
+  "publishedAt": "2026-11-29T08:15:00Z"
+ },
+ {
+  "category": "technology",
+  "lang": "ar",
+  "source": {
+   "name": "تك اليوم"
+  },
+  "author": "عمر خالد",
+  "title": "نماذج ذكاء اصطناعي على الجهاز تُجري تعديلات كاملة للصور دون سحابة",
+  "description": "جيل جديد من النماذج المدمجة ينفذ تعديلات معقدة محليًا على الهاتف، ما يقلل زمن الاستجابة ويحافظ على خصوصية الصور.",
+  "content": "جيل جديد من النماذج المدمجة ينفذ تعديلات معقدة محليًا على الهاتف، ما يقلل زمن الاستجابة ويحافظ على خصوصية الصور. وأظهرت اختبارات أولية إتمام التعديلات في أقل من ثانية على الهواتف الرائدة.",
+  "url": "https://example.com/ar/articles/on-device-ai",
+  "urlToImage": "https://picsum.photos/seed/arnews-ai/800/450",
+  "publishedAt": "2026-11-29T06:40:00Z"
+ },
+ {
+  "category": "top",
+  "lang": "ar",
+  "source": {
+   "name": "القاهرة بوست"
+  },
+  "author": "منى سامي",
+  "title": "مصر تدشن محطات طاقة شمسية جديدة مع تجاوز القدرة المتجددة 8 جيجاوات",
+  "description": "قالت وزارة الطاقة إن المحطات الجديدة ستوفر الكهرباء لمئات الآلاف من المنازل وستخفض واردات الوقود.",
+  "content": "قالت وزارة الطاقة إن المحطات الجديدة ستوفر الكهرباء لمئات الآلاف من المنازل وستخفض واردات الوقود. وتدخل محطتان الخدمة قبل ذروة الطلب الصيفية.",
+  "url": "https://example.com/ar/articles/solar",
+  "urlToImage": "https://picsum.photos/seed/arnews-solar/800/450",
+  "publishedAt": "2026-11-28T17:05:00Z"
+ },
+ {
+  "category": "sports",
+  "lang": "ar",
+  "source": {
+   "name": "تقرير الملعب"
+  },
+  "author": "ياسين علي",
+  "title": "الأهلي يبلغ النهائي القاري بهدف قاتل في الوقت بدل الضائع",
+  "description": "ضربة رأس في الدقيقة 94 حسمت عودة مثيرة 2-1 ورفعت النادي القاهري إلى نهائيه الخامس في سبع سنوات.",
+  "content": "ضربة رأس في الدقيقة 94 حسمت عودة مثيرة 2-1 ورفعت النادي القاهري إلى نهائيه الخامس في سبع سنوات. وأشاد المدرب بعمق التشكيلة بعد خروج مصابين أساسيين.",
+  "url": "https://example.com/ar/articles/ahly",
+  "urlToImage": "https://picsum.photos/seed/arnews-football/800/450",
+  "publishedAt": "2026-11-27T22:10:00Z"
+ },
+ {
+  "category": "health",
+  "lang": "ar",
+  "source": {
+   "name": "مجلة الصحة"
+  },
+  "author": "لينا فؤاد",
+  "title": "دراسة واسعة تربط انتظام مواعيد النوم بصحة أفضل للقلب",
+  "description": "وجد باحثون تابعوا 40 ألف بالغ أن انتظام موعد النوم لا يقل أهمية عن عدد ساعات النوم.",
+  "content": "وجد باحثون تابعوا 40 ألف بالغ أن انتظام موعد النوم لا يقل أهمية عن عدد ساعات النوم. وثبتت النتيجة عبر الفئات العمرية بعد ضبط العوامل الحياتية.",
+  "url": "https://example.com/ar/articles/sleep",
+  "urlToImage": "https://picsum.photos/seed/arnews-sleep/800/450",
+  "publishedAt": "2026-11-28T12:30:00Z"
+ },
+ {
+  "category": "business",
+  "lang": "ar",
+  "source": {
+   "name": "دفتر الأسواق"
+  },
+  "author": "كريم نادر",
+  "title": "الشركات الناشئة في المنطقة تحقق رقماً قياسياً في جولات التمويل الأولي",
+  "description": "قادت التكنولوجيا المالية واللوجستيات أكبر ربع تمويلي للشركات الناشئة، والقاهرة ضمن أهم ثلاثة مراكز.",
+  "content": "قادت التكنولوجيا المالية واللوجستيات أكبر ربع تمويلي للشركات الناشئة، والقاهرة ضمن أهم ثلاثة مراكز. ويشير مستثمرون إلى نضج جيل المؤسسين وانخفاض تكاليف السحابة.",
+  "url": "https://example.com/ar/articles/startups",
+  "urlToImage": "https://picsum.photos/seed/arnews-startup/800/450",
+  "publishedAt": "2026-11-28T09:20:00Z"
+ },
+ {
+  "category": "science",
+  "lang": "ar",
+  "source": {
+   "name": "مكتب العلوم"
+  },
+  "author": "نور هاني",
+  "title": "فلكيون يلتقطون أوضح صورة حتى الآن لكوكب في طور التكوّن",
+  "description": "تُظهر الملاحظة كوكبًا غازيًا فتيًا يشق فجوة في قرص الغبار حول نجمه على بعد 450 سنة ضوئية.",
+  "content": "تُظهر الملاحظة كوكبًا غازيًا فتيًا يشق فجوة في قرص الغبار حول نجمه على بعد 450 سنة ضوئية. ويقول الفريق إن الصورة ستحسّن نماذج تكوّن الأنظمة الشمسية.",
+  "url": "https://example.com/ar/articles/planet",
+  "urlToImage": "https://picsum.photos/seed/arnews-space/800/450",
+  "publishedAt": "2026-11-27T11:00:00Z"
+ },
+ {
+  "category": "top",
+  "lang": "ar",
+  "source": {
+   "name": "تك اليوم"
+  },
+  "author": "حبيبة سمير",
+  "title": "فلاتر 3.50 يصل بتحسينات أداء للهواتف الاقتصادية",
+  "description": "أحدث إصدار مستقر يقلل التقطيع على الأجهزة منخفضة المواصفات ويصغّر حجم التطبيقات حتى 12 بالمئة.",
+  "content": "أحدث إصدار مستقر يقلل التقطيع على الأجهزة منخفضة المواصفات ويصغّر حجم التطبيقات حتى 12 بالمئة. كما يعمّم تحسينات محرك الرسم على مزيد من الأجهزة.",
+  "url": "https://example.com/ar/articles/flutter",
+  "urlToImage": "https://picsum.photos/seed/arnews-flutter/800/450",
+  "publishedAt": "2026-11-27T15:45:00Z"
+ }
+]

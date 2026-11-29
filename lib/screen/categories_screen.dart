@@ -1,61 +1,58 @@
 import 'package:flutter/material.dart';
 import 'package:tap_news/data/data.dart';
-import 'package:tap_news/models/category_model.dart';
+import 'package:tap_news/l10n/app_strings.dart';
 import 'package:tap_news/screen/category_screen.dart';
 import 'package:tap_news/widget/category_card.dart';
+import 'package:tap_news/widget/section_title.dart';
 
 class CategoriesScreen extends StatelessWidget {
-  CategoriesScreen({super.key});
+  const CategoriesScreen({super.key});
 
-  final List<CategoryModel> category = categories;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.only(top: 50, right: 18, left: 18),
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: Text(
-                "Categories",
-                style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Text(
-                "Read about various categories as per your interests",
-                style: TextStyle(fontSize: 15),
-              ),
-            ),
-            SliverToBoxAdapter(child: SizedBox(height: 20)),
-            SliverGrid(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) => InkWell(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) {
-                          return CategoryScreen(
-                            categoryHeadline: category[index].headline,
-                            categoryName: category[index].categoryName,
-                            categoryDescription: category[index].description,
-                          );
-                        },
-                      ),
-                    );
-                  },
-                  child: CategoryCard(category: category[index]),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.only(top: 24, right: 20, left: 20),
+          child: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: SectionTitle(
+                  title: AppStrings.t('categories'),
+                  subtitle: AppStrings.t('categoriesSub'),
                 ),
-                childCount: category.length,
               ),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 7,
-                crossAxisCount: 2,
+              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+              SliverGrid(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) => InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) {
+                            return CategoryScreen(
+                              categoryId: categories[index].id,
+                            );
+                          },
+                        ),
+                      );
+                    },
+                    child: CategoryCard(category: categories[index]),
+                  ),
+                  childCount: categories.length,
+                ),
+                gridDelegate:
+                    const SliverGridDelegateWithFixedCrossAxisCount(
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  crossAxisCount: 2,
+                  childAspectRatio: 1.4,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

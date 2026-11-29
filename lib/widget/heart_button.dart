@@ -1,47 +1,41 @@
 import 'package:flutter/material.dart';
-import 'package:tap_news/data/data.dart';
-import 'package:tap_news/models/articel_model.dart';
+import 'package:tap_news/data/liked_store.dart';
+import 'package:tap_news/l10n/app_strings.dart';
+import 'package:tap_news/models/article_model.dart';
 
-class HeartButton extends StatefulWidget {
-  final ArticleModel article;
+/// Saves/removes the article in [LikedStore] (persisted on device).
+class HeartButton extends StatelessWidget {
   const HeartButton({super.key, required this.article});
 
-  @override
-  State<HeartButton> createState() => _HeartButtonState();
-}
-
-class _HeartButtonState extends State<HeartButton> {
-  bool isFavorite = false;
+  final ArticleModel article;
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      iconSize: 25,
-      icon: Icon(
-        isFavorite ? Icons.favorite : Icons.favorite_border,
-        color: isFavorite ? Colors.red : null,
-      ),
-      onPressed: () {
-        setState(() {
-          isFavorite = !isFavorite;
-        });
-
-        if (isFavorite) {
-          LikedArticles.likedArticles.value.add(widget.article);
-        } else {
-          LikedArticles.likedArticles.value.remove(widget.article);
-        }
-
-        LikedArticles.likedArticles.notifyListeners();
-
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            duration: const Duration(milliseconds: 500),
-            content: Text(
-              isFavorite ? "Added to favorites!" : "Removed from favorites!",
-              style: const TextStyle(fontSize: 15),
-            ),
+    return ValueListenableBuilder<List<ArticleModel>>(
+      valueListenable: LikedStore.liked,
+      builder: (context, liked, _) {
+        final isSaved = LikedStore.isLiked(article);
+        return IconButton(
+          iconSize: 22,
+          icon: Icon(
+            isSaved ? Icons.favorite : Icons.favorite_border,
+            color: isSaved ? Theme.of(context).colorScheme.primary : null,
           ),
+          onPressed: () async {
+            final saved = await LikedStore.toggle(article);
+            if (!context.mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                duration: const Duration(milliseconds: 800),
+                content: Text(
+                  saved
+                      ? AppStrings.t('addedSaved')
+                      : AppStrings.t('removedSaved'),
+                  style: const TextStyle(fontSize: 14),
+                ),
+              ),
+            );
+          },
         );
       },
     );
